@@ -1,0 +1,53 @@
+name: Propozycja funkcji
+description: Zaproponuj ulepszenie projektu DevLabStudy
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Opisz problem, który ma rozwiązać funkcja, a nie tylko proponowane rozwiązanie.
+
+  - type: input
+    id: project
+    attributes:
+      label: Projekt
+      description: Do którego repozytorium lub aplikacji odnosi się propozycja?
+      placeholder: np. DevLab Network Toolkit
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem lub potrzeba
+      description: Jaki problem lub ograniczenie próbujesz rozwiązać?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proponowane rozwiązanie
+      description: Jak powinna działać funkcja i jak wyglądałby typowy scenariusz użycia?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Rozważone alternatywy
+      description: Jakie inne rozwiązania, obejścia lub funkcje już rozważałeś?
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Dodatkowy kontekst
+      description: Dołącz przykłady, szkice lub dodatkowe wymagania bez danych poufnych.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Potwierdzenie
+      options:
+        - label: Sprawdziłem istniejące zgłoszenia i nie znalazłem duplikatu.
+          required: true

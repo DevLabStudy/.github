@@ -1,0 +1,68 @@
+name: Zgłoszenie błędu
+description: Zgłoś problem w projekcie DevLabStudy
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dziękujemy za zgłoszenie. Najpierw sprawdź istniejące zgłoszenia oraz instrukcję instalacji i uruchomienia danego projektu.
+
+  - type: input
+    id: project
+    attributes:
+      label: Projekt
+      description: W którym repozytorium lub aplikacji występuje problem?
+      placeholder: np. HomelabControlCenter
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Opis problemu
+      description: Co działa nieprawidłowo i jaki jest oczekiwany rezultat?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Kroki do odtworzenia
+      description: Podaj możliwie dokładne kroki umożliwiające odtworzenie problemu.
+      placeholder: |
+        1. Uruchom...
+        2. Przejdź do...
+        3. Wybierz...
+        4. Zaobserwuj...
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Środowisko
+      description: Podaj wersję projektu, system operacyjny, urządzenie oraz inne istotne zależności.
+      placeholder: |
+        Wersja projektu:
+        System:
+        Urządzenie lub platforma:
+        Istotne zależności:
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logi i zrzuty ekranu
+      description: Dołącz dane diagnostyczne. Usuń hasła, tokeny i inne poufne informacje.
+      render: shell
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Potwierdzenie
+      options:
+        - label: Sprawdziłem istniejące zgłoszenia i nie znalazłem duplikatu.
+          required: true
+        - label: Usunąłem ze zgłoszenia dane poufne.
+          required: true
