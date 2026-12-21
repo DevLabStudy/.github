@@ -41,6 +41,7 @@ Tworzymy praktyczne narzędzia dla środowisk **homelab**, administracji siecią
 | [**HomelabControlCenterMobile**](https://github.com/DevLabStudy/HomelabControlCenterMobile) | Android | Aplikacja mobilna połączona z HCC (TLS fingerprint, EncryptedSharedPreferences, auto-refresh) |
 | [**DevLabNetworkToolkit**](https://github.com/DevLabStudy/DevLabNetworkToolkit) | Android / Sieci | Praktyczny zestaw narzędzi diagnostycznych dla sieci lokalnych |
 | [**orbit**](https://github.com/DevLabStudy/orbit) | Infrastruktura | Projekt narzędziowy rozwijany w ramach ekosystemu DevLabStudy |
-| [**devlabos**](https://github.com/DevLabStudy/devlabos) | Systemy | Projekt systemowy i środowisko laboratoryjne |
+| [**DevLabOS Vanguard**](https://github.com/DevLabStudy/devlabos-vanguard) | Systemy | Dystrybucja laboratoryjna oparta na Debianie 12 |
+| [**dinstall CLI**](https://github.com/DevLabStudy/dinstall-cli) | Linux / CLI | Wielodystrybucyjny instalator pakietów i środowisk |
 | [**DiskScript**](https://github.com/DevLabStudy/DiskScript) | Narzędzia | Narzędzie do pracy i automatyzacji operacji na dyskach |
 | [**pulse-lang**](https://github.com/DevLabStudy/pulse-lang) | Język / DSL | Własny język dziedzinowy do sortowania i porządkowania plików |
