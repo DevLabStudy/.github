@@ -23,3 +23,4 @@ Opisz wykonane testy i kroki ręcznej weryfikacji.
 - [ ] Dokumentacja została zaktualizowana, jeśli była potrzebna.
 - [ ] Testy przechodzą lokalnie.
 - [ ] Nie dodano haseł, tokenów ani innych danych poufnych.
+- [ ] Ta zmiana wymaga aktualizacji release'u / notatki wydania.
