@@ -6,7 +6,7 @@
 
 [![Website](https://img.shields.io/badge/Strona-devlabstudy.ovh-0078D4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.devlabstudy.ovh)
 [![DevLab Networks](https://img.shields.io/badge/Networks-networks.devlabstudy.ovh-0284C7?style=for-the-badge&logo=cloudflare&logoColor=white)](https://networks.devlabstudy.ovh)
-[![YouTube](https://img.shields.io/badge/YouTube-DevLabStudy-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.devlabstudy.ovh)
+[![YouTube](https://img.shields.io/badge/YouTube-DevLabStudy-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@DevLabStudy)
 [![GitHub Org](https://img.shields.io/badge/GitHub-DevLabStudy-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/DevLabStudy)
 
 </div>
@@ -28,7 +28,7 @@ Tworzymy praktyczne narzędzia dla środowisk **homelab**, administracji siecią
 
 | Aplikacja | Platforma | Najnowsza wersja | Opis |
 | :--- | :---: | :---: | :--- |
-| **Homelab Control Center** | Windows x64 | [![Release](https://img.shields.io/github/v/release/DevLabStudy/HomelabControlCenter?style=flat-square&label=Pobierz)](https://github.com/DevLabStudy/HomelabControlCenter/releases/latest) | Instalator Inno Setup, monitoring ping/latencji, tray, SSH, Docker, HTTPS API + QR |
+| **Homelab Control Center** | Windows x64 | [![Release](https://img.shields.io/github/v/release/DevLabStudy/HomelabControlCenter?style=flat-square&label=Pobierz)]([https://github.com/DevLabStudy/HomelabControlCenter/releases/latest](https://github.com/DevLabStudy/HomelabControlCenter/releases/latest)) | Instalator Inno Setup, monitoring ping/latencji, tray, SSH, Docker, HTTPS API + QR |
 | **HCC Mobile** | Android (APK) | [![Release](https://img.shields.io/github/v/release/DevLabStudy/HomelabControlCenterMobile?include_prereleases&style=flat-square&label=Pobierz)](https://github.com/DevLabStudy/HomelabControlCenterMobile/releases/latest) | Klient mobilny z parowaniem QR, weryfikacją TLS i podglądem hostów/usług |
 | **DevLab Network Toolkit** | Android (APK) | [![Release](https://img.shields.io/github/v/release/DevLabStudy/DevLabNetworkToolkit?style=flat-square&label=Pobierz)](https://github.com/DevLabStudy/DevLabNetworkToolkit/releases/latest) | Zestaw narzędzi do szybkiej diagnostyki sieciowej (skaner LAN, traceroute, HTTP) |
 
@@ -54,7 +54,7 @@ Tworzymy praktyczne narzędzia dla środowisk **homelab**, administracji siecią
 | Serwis | Adres | Zawartość |
 | :--- | :--- | :--- |
 | **DevLabStudy** | [www.devlabstudy.ovh](https://www.devlabstudy.ovh) | Główny portal, interaktywna galeria szaf homelab, raporty z testów PC i baza wiedzy |
-| **DevLab Networks** | [networks.devlabstudy.ovh](https://networks.devlabstudy.ovh) | Testy routerów i switchy, gotowe konfiguracje MikroTik/Cisco, binarny kalkulator IPv4/CIDR i ściągawka portów |
+| **DevLab Networks** | [networks.devlabstudy.ovh](https://networks.devlabstudy.ovh) | Baza routerów i switchy, pełna topologia sieci, kalkulatory IPv4/VLSM/PoE, konfigi MikroTik/Cisco oraz kompendium i quiz INF.02 |
 
 ---
 
@@ -63,31 +63,49 @@ Tworzymy praktyczne narzędzia dla środowisk **homelab**, administracji siecią
 Wszystkie nasze aplikacje, skrypty i poradniki sieciowe testujemy na żywej infrastrukturze **10" + 19"** pracującej na łączu światłowodowym **1000/100 Mb/s**.
 
 ```mermaid
-graph TD
-    ISP["Światłowód 1000/100 Mb/s"] --> Router["MikroTik hEX gr3 (RB750Gr3)"]
-    Router --> Switch["Lanberg RSGE-24P-2GE-2S-250 (24x PoE+)"]
+flowchart TD
+    ISP["Router ISP / Wejście sieci"] --> SW_MAIN["Switch główny"]
 
-    Switch --> AP["TP-Link Archer C6 v4 (Access Point)"]
-    Switch --> Cisco["Lab Cisco (Catalyst 2960C + Cisco 881)"]
+    %% Gałąź brata
+    SW_MAIN --> BRAT["Router brata<br/>TP-Link Archer C6 v4"]
 
-    subgraph "Redundantny DNS i VPN (Szafa 10 cali)"
-        DNS1["Fujitsu Futro S520 #1 (Pi-hole + Unbound + Twingate)"]
-        DNS2["Fujitsu Futro S520 #2 (Pi-hole + Unbound + Twingate)"]
-    end
+    %% Gałąź główna - hEX gr3
+    SW_MAIN --> GR3["MikroTik hEX gr3 (RB750Gr3)"]
+    GR3 --> LAN_BIG["Duży switch Lanberg"]
+    GR3 --> LS1005G["TP-Link LS1005G"]
+    GR3 --> SW8_WALL["Switch 8-port (szafka wisząca)"]
 
-    Switch --> DNS1
-    Switch --> DNS2
+    %% Wpięte do switcha w szafce wiszącej
+    SW8_WALL --> S520_1["Fujitsu Futro S520 #1"]
+    SW8_WALL --> S520_2["Fujitsu Futro S520 #2"]
+    SW8_WALL --> AX20["TP-Link Archer AX20"]
 
-    subgraph "Klaster Proxmox VE 9.1.1"
-        PVE["pve (Intel NUC i5-5250U, 16GB)"]
-        LEN["lenovo (ThinkCentre)"]
-        DELL["dell (Dell Vostro SFF, Jellyfin)"]
-        HP["HP (Węzeł serwisowy)"]
-        QD["Fujitsu Futro (Proxmox QDevice)"]
-    end
+    %% Gałąź 1: Switch 8-port z dużego Lanberga
+    LAN_BIG --> SW8_1["Switch 8-port"]
+    SW8_1 --> NUC["Intel NUC (pve)"]
+    SW8_1 --> TC["Lenovo ThinkCentre"]
 
-    Switch --> PVE
-    Switch --> LEN
-    Switch --> DELL
-    Switch --> HP
-    Switch --> QD
+    %% Urządzenia bezpośrednio w dużym Lanbergu
+    LAN_BIG --> HP["HP (serwis)"]
+    LAN_BIG --> S720["Fujitsu Futro S720"]
+    LAN_BIG --> DELL["Dell Vostro SFF"]
+    LAN_BIG --> PRINTER["Drukarka"]
+    LAN_BIG --> LAN_PC["Lanberg przy PC"]
+    LAN_PC --> PC["Mój PC"]
+
+    %% Gałąź 2: Lab sieciowy (951G-2HnD wpięty w główny switch)
+    SW_MAIN --> RB951["MikroTik RB951G-2HnD"]
+    RB951 --> DES1["D-Link DES-1210-28 #1"]
+    RB951 --> DES2["D-Link DES-1210-28 #2"]
+    RB951 -.->|"kabel pociągnięty (nie wpięty)"| PC
+
+    DES1 <-->|"Link między switchami"| DES2
+
+    DES1 -->|"1GbE"| C2960["Cisco Catalyst 2960"]
+    DES2 -->|"1GbE"| C2960
+
+    DES1 -->|"Port 1GbE"| DGS["D-Link DGS-1100-16"]
+
+    C2960 --> HAP1["MikroTik hAP lite #1"]
+    C2960 --> HAP2["MikroTik hAP lite #2"]
+    C2960 --> C882["Cisco 882 Advanced"]
